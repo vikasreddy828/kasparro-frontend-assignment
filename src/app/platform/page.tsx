@@ -23,7 +23,7 @@ export default function Platform() {
             <div className="absolute inset-0 bg-blue-100/50 dark:bg-blue-900/10 z-0" />
             <div className="relative z-10">
                 <span className="font-bold text-lg text-blue-900 dark:text-blue-100">Kasparro Engine</span>
-                <span className="text-sm text-blue-600 dark:text-blue-300 mt-2">   ContextPack Processing & Trust Modeling</span>
+                <span className="text-sm text-blue-600 dark:text-blue-300 mt-2">ContextPack Processing & Trust Modeling</span>
             </div>
           </div>
 
@@ -36,13 +36,21 @@ export default function Platform() {
           </div>
         </div>
 
-        {/* Text Content */}
+        {/* Text Content - UPDATED FOR TECHNICAL DEPTH */}
         <div className="prose max-w-3xl mx-auto text-slate-600 dark:text-slate-300">
-           <h3 className="text-2xl font-semibold text-black dark:text-white mb-4">Data Consumption</h3>
-           <p className="mb-8 leading-relaxed">Kasparro ingests data from real-time SERP APIs, Knowledge Graph layers, and direct LLM querying to build a composite view of your brand's digital entity.</p>
+           <h3 className="text-2xl font-semibold text-black dark:text-white mb-4">Data Ingestion Layer</h3>
+           <p className="mb-8 leading-relaxed">
+             Kasparro utilizes a high-throughput <strong>Input Assembler</strong> that aggregates data from real-time SERP APIs, proprietary Knowledge Graph crawlers, and direct LLM querying (via GPT-4 and Gemini Pro APIs). This builds a composite vector representation of your brand's digital entity.
+           </p>
            
-           <h3 className="text-2xl font-semibold text-black dark:text-white mb-4">Why it matters</h3>
-           <p className="leading-relaxed">Traditional tools look at keywords. We look at <strong>entities</strong>. In an AI world, being understood as an authoritative entity is the only way to be cited.</p>
+           <h3 className="text-2xl font-semibold text-black dark:text-white mb-4">ContextPack Engine</h3>
+           <p className="leading-relaxed">
+             Unlike traditional tools that parse HTML for keywords, our <strong>ContextPack Engine</strong> evaluates your brand's semantic proximity to core entities in the vector space. We measure:
+           </p>
+           <ul className="list-disc pl-6 space-y-2 mt-4">
+             <li><strong>Retrieval Probability:</strong> The likelihood of your content being fetched in the RAG (Retrieval-Augmented Generation) stage.</li>
+             <li><strong>Confidence Score:</strong> How authoritatively the model synthesizes facts about your entity.</li>
+           </ul>
         </div>
       </div>
     </main>

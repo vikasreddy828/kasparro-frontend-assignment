@@ -4,15 +4,30 @@ import { useState, useEffect } from 'react';
 import { MOCK_DATA } from "@/data/mock";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowUpRight, Clock, AlertTriangle, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, Clock, AlertTriangle, CheckCircle2, Minus } from "lucide-react";
 import { cn } from '@/lib/utils';
+
+// Defined Interface for Badge Props
+interface BadgeProps {
+  children: React.ReactNode;
+  status: 'critical' | 'warning' | 'healthy' | 'neutral';
+}
+
+// Defined Interface for ScoreCard Props
+interface ScoreCardProps {
+  title: string;
+  score: number;
+  isRawNumber?: boolean;
+  trend: string;
+  desc: string;
+  status: 'healthy' | 'warning' | 'critical' | 'neutral';
+}
 
 export default function Dashboard() {
   const [loading, setLoading] = useState(true);
 
-  // Simulate network request for UX demonstration
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1500);
+    const timer = setTimeout(() => setLoading(false), 1000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -30,7 +45,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Stats Grid - Responsive: 1 col mobile, 3 col desktop */}
+      {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {loading ? (
           <>
@@ -52,7 +67,7 @@ export default function Dashboard() {
               score={MOCK_DATA.trustScore} 
               trend="+2%"
               desc="Authority signal strength across knowledge graphs."
-              status="success"
+              status="healthy"
             />
             <ScoreCard 
               title="Keyword Coverage" 
@@ -101,7 +116,7 @@ export default function Dashboard() {
                 </tr>
                  <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
                   <td className="px-6 py-4 font-medium dark:text-slate-200">Trust Signals</td>
-                  <td className="px-6 py-4"><Badge status="success">Healthy</Badge></td>
+                  <td className="px-6 py-4"><Badge status="healthy">Healthy</Badge></td>
                   <td className="px-6 py-4 text-slate-600 dark:text-slate-400">Low</td>
                   <td className="px-6 py-4 text-right text-slate-500 dark:text-slate-500">5 hours ago</td>
                 </tr>
@@ -114,17 +129,23 @@ export default function Dashboard() {
   );
 }
 
-function ScoreCard({ title, score, isRawNumber, trend, desc, status }: any) {
+// ------------------------------------------------------------------
+// COMPONENT DEFINITIONS WITH STRICT TYPING
+// ------------------------------------------------------------------
+
+function ScoreCard({ title, score, isRawNumber, trend, desc, status }: ScoreCardProps) {
   return (
     <Card className="p-6 hover:shadow-lg transition-all duration-300 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 group">
       <div className="flex justify-between items-start mb-4">
         <div className="font-medium text-slate-500 dark:text-slate-400 text-sm group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{title}</div>
         <span className={cn("text-xs font-medium px-2 py-1 rounded flex items-center gap-1", 
-           status === 'success' ? "text-green-600 bg-green-50 dark:bg-green-900/30 dark:text-green-400" :
+           status === 'healthy' ? "text-green-600 bg-green-50 dark:bg-green-900/30 dark:text-green-400" :
            status === 'warning' ? "text-orange-600 bg-orange-50 dark:bg-orange-900/30 dark:text-orange-400" :
-           "text-slate-600 bg-slate-100 dark:bg-slate-800 dark:text-slate-300"
+           status === 'neutral' ? "text-slate-600 bg-slate-100 dark:bg-slate-800 dark:text-slate-300" :
+           "text-red-600 bg-red-50 dark:bg-red-900/30 dark:text-red-400"
         )}>
-          {trend} <ArrowUpRight size={12} />
+          {trend} 
+          {status === 'neutral' ? <Minus size={12} /> : <ArrowUpRight size={12} />}
         </span>
       </div>
       <div className="text-4xl font-bold tracking-tight mb-2 dark:text-white">
@@ -135,16 +156,17 @@ function ScoreCard({ title, score, isRawNumber, trend, desc, status }: any) {
   );
 }
 
-function Badge({ children, status }: { children: React.ReactNode, status: 'critical' | 'warning' | 'success' }) {
+function Badge({ children, status }: BadgeProps) {
     const styles = {
         critical: "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400 border-red-200 dark:border-red-900",
         warning: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400 border-yellow-200 dark:border-yellow-900",
-        success: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 border-green-200 dark:border-green-900"
+        healthy: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 border-green-200 dark:border-green-900",
+        neutral: "bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-400 border-slate-200 dark:border-slate-800"
     }
     return (
         <span className={cn("inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border", styles[status])}>
             {status === 'critical' && <AlertTriangle size={10} />}
-            {status === 'success' && <CheckCircle2 size={10} />}
+            {status === 'healthy' && <CheckCircle2 size={10} />}
             {children}
         </span>
     )
